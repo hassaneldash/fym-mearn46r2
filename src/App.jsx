@@ -1,121 +1,168 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { Users, ArrowRight, ShieldCheck, Star } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import FirstComponent from './components/FirstComponent';
+import SecondComponent from './components/SecondComponent';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  decrement,
+  increment,
+  incrementByFive,
+  incrementByValue,
+  reset,
+} from './store/redux/counterSlice';
 
-function App() {
-  const [count, setCount] = useState(0)
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+
+const App = () => {
+  // const [count, setCount] = useState(0);
+  const [role] = useState('Admin');
+
+  const navigate = useNavigate();
+
+  const handleNavigation = () => {
+    if (role == 'Admin') {
+      navigate('dashboard');
+    } else {
+      navigate('login');
+    }
+  };
+
+  const location = useLocation();
+
+  // Read from Store: State -> the specific slice key -> the value
+  const count = useSelector((state) => state.counter.value);
+
+  // Get the dispatch function to send actions
+  const dispatch = useDispatch();
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+      <section className='bg-muted/30 pb-6 px-6'>
+        <div className='max-w-5xl mx-auto text-center space-y-8'>
+          <Badge variant='secondary' className='px-3 py-1 text-sm mb-4'>
+            <Star className='w-4 h-4 mr-2 text-yellow-500' />
+            V3.0 is now live
+          </Badge>
+          <h1 className='text-5xl md:text-4xl font-extrabold tracking-tight text-primary'>
+            Fayoum - MEA|RN46R2
+          </h1>
+          <p className='text-xl text-muted-foreground max-w-2xl mx-auto'>
+            Hello ITIans, This is a template for React v19.2 using Vite v8 (JavaScript),
+            Shadcn, React Router v7 in Data Mode, Redux Toolkit, and Zustand
           </p>
         </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
       </section>
+      {/* <Button
+        onClick={() => {
+          setCount((prev) => prev + 1);
+        }}>
+        <p className='text-center'>Count: {count}</p>
+      </Button> */}
 
-      <div className="ticks"></div>
+      <Button variant='outline' className='ms-4' onClick={handleNavigation}>
+        Redirect
+      </Button>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <Link to={`search?q=${count}`} className='ms-4'>
+        <Button>Send Data</Button>
+      </Link>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Button
+        variant='outline'
+        className='ms-4'
+        onClick={() => {
+          navigate(`search?q=${role}`);
+        }}>
+        Navigate + Data
+      </Button>
+
+      <div className='mt-4'>
+        Using useLocation():
+        <ol>
+          <li>Path: {location.pathname}</li>
+          <li>Query Parameters: {location.search}</li>
+        </ol>
+      </div>
+
+      <h1 className='scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance'>
+        Zustand
+      </h1>
+      <FirstComponent />
+      <SecondComponent />
+
+      <h1 className='scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance'>
+        Redux Toolkit
+      </h1>
+      <Card size='sm' className='mx-auto w-full max-w-sm'>
+        <CardHeader>
+          <CardTitle>FirstComponent</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>Count {count}</p>
+        </CardContent>
+        <CardFooter>
+          <Button size='sm' className='w-full' onClick={() => dispatch(increment())}>
+            Increment
+          </Button>
+        </CardFooter>
+        <CardFooter>
+          <Button
+            size='sm'
+            className='w-full'
+            variant='outline'
+            onClick={() => dispatch(decrement())}>
+            Decrement
+          </Button>
+        </CardFooter>
+        <CardFooter>
+          <Button size='sm' className='w-full' onClick={() => dispatch(reset())}>
+            Reset
+          </Button>
+        </CardFooter>
+        <CardFooter>
+          <Button
+            size='sm'
+            className='w-full'
+            variant='outline'
+            onClick={() => dispatch(incrementByFive())}>
+            Increment By Five
+          </Button>
+        </CardFooter>
+        <CardFooter>
+          <Button
+            size='sm'
+            className='w-full'
+            onClick={() => dispatch(incrementByValue(15))}>
+            Increment By Value (15)
+          </Button>
+        </CardFooter>
+      </Card>
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;
+
+// CSR => Frontend Control URL,
+
+// Send Data From Frontend to Backend
+// 1. Inside Body
+
+// 2. Inside URL
+
+// 2.1 As Path Parameters ✅
+// Example: https://api.escuelajs.co/api/v1/users/:id
+
+// 2.2 As Query Parameters ✅
+// Example: https://www.google.com/search?q=baby+shark&source=hp
