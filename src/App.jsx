@@ -24,6 +24,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
+import { Separator } from '@/components/ui/separator';
+
 const App = () => {
   // const [count, setCount] = useState(0);
   const [role] = useState('Admin');
@@ -48,7 +50,7 @@ const App = () => {
 
   return (
     <>
-      <section className='bg-muted/30 pb-6 px-6'>
+      <section className='bg-muted/30 pb-6 px-6 rounded-lg mb-4'>
         <div className='max-w-5xl mx-auto text-center space-y-8'>
           <Badge variant='secondary' className='px-3 py-1 text-sm mb-4'>
             <Star className='w-4 h-4 mr-2 text-yellow-500' />
@@ -70,7 +72,8 @@ const App = () => {
         <p className='text-center'>Count: {count}</p>
       </Button> */}
 
-      <Button variant='outline' className='ms-4' onClick={handleNavigation}>
+      <Separator />
+      <Button variant='outline' className='ms-4 mt-4' onClick={handleNavigation}>
         Redirect
       </Button>
 
@@ -87,7 +90,7 @@ const App = () => {
         Navigate + Data
       </Button>
 
-      <div className='mt-4'>
+      <div className='mt-5 mb-4'>
         Using useLocation():
         <ol>
           <li>Path: {location.pathname}</li>
@@ -95,13 +98,17 @@ const App = () => {
         </ol>
       </div>
 
-      <h1 className='scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance'>
+      <Separator />
+
+      <h1 className='scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance mt-5'>
         Zustand
       </h1>
       <FirstComponent />
       <SecondComponent />
 
-      <h1 className='scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance'>
+      <Separator />
+
+      <h1 className='scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance mt-5'>
         Redux Toolkit
       </h1>
       <Card size='sm' className='mx-auto w-full max-w-sm'>
@@ -109,7 +116,7 @@ const App = () => {
           <CardTitle>FirstComponent</CardTitle>
         </CardHeader>
         <CardContent>
-          <p>Count {count}</p>
+          <p>Global State =&gt; Count: {count}</p>
         </CardContent>
         <CardFooter>
           <Button size='sm' className='w-full' onClick={() => dispatch(increment())}>

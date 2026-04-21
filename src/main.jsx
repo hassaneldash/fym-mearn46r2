@@ -13,7 +13,8 @@ import DynamicRoute from './pages/DynamicRoute';
 import QueryParameters from './pages/QueryParameters';
 import UsersPage from './pages/UsersPage';
 import UserDetailsPage from './pages/UserDetailsPage';
-import { ThemeProvider } from './context/ThemeContext';
+// import { ThemeProvider } from './context/ThemeContext';
+import { ThemeProvider } from '@/components/theme-provider';
 import { Provider } from 'react-redux';
 import { store } from './store/redux/store';
 import Uncontrolled from './forms/Uncontrolled';
@@ -93,7 +94,7 @@ const router = createBrowserRouter(
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
-      <ThemeProvider>
+      <ThemeProvider defaultTheme='dark' storageKey='vite-ui-theme'>
         <TooltipProvider>
           <RouterProvider router={router} />
         </TooltipProvider>

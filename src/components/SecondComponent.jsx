@@ -35,7 +35,7 @@ const SecondComponent = () => {
         <CardTitle>Second Component</CardTitle>
       </CardHeader>
       <CardContent>
-        <p>Count {count}</p>
+        <p>Global State =&gt; Count: {count}</p>
       </CardContent>
       <CardFooter>
         <Button size='sm' className='w-full' onClick={increment}>

@@ -43,6 +43,7 @@ export function Register({ ...props }) {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(registerSchema),
+    mode: 'onBlur',
   });
 
   const submitLogic = async (data) => {

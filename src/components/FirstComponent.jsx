@@ -20,7 +20,7 @@ const FirstComponent = () => {
         <CardTitle>FirstComponent</CardTitle>
       </CardHeader>
       <CardContent>
-        <p>Count {count}</p>
+        <p>Global State =&gt; Count: {count}</p>
       </CardContent>
     </Card>
   );
